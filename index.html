@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>From the Heart Cards</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --cream: #FAF7F2;
+    --warm-brown: #3D2B1F;
+    --dusty-rose: #C4876A;
+    --rose-light: #F0DDD3;
+    --ink: #1C1410;
+    --muted: #8A7B72;
+    --border: rgba(61,43,31,0.12);
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'DM Sans', sans-serif;
+  }
+  body { font-family: var(--font-sans); background: var(--cream); color: var(--ink); min-height: 100vh; }
+
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 2.5rem; border-bottom: 1px solid var(--border);
+    background: var(--cream); position: sticky; top: 0; z-index: 100;
+  }
+  .logo { font-family: var(--font-serif); font-size: 1.5rem; font-style: italic; font-weight: 500; color: var(--warm-brown); }
+  .logo span { color: var(--dusty-rose); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--muted); font-size: 0.875rem; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--warm-brown); }
+
+  .hero { text-align: center; padding: 5rem 2rem 3.5rem; max-width: 700px; margin: 0 auto; }
+  .hero-eyebrow { font-size: 0.75rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--dusty-rose); font-weight: 500; margin-bottom: 1.25rem; }
+  .hero h1 { font-family: var(--font-serif); font-size: clamp(2.5rem, 6vw, 4rem); font-weight: 500; line-height: 1.15; color: var(--warm-brown); margin-bottom: 1.25rem; font-style: italic; }
+  .hero p { font-size: 1rem; color: var(--muted); line-height: 1.7; max-width: 480px; margin: 0 auto 2rem; font-weight: 300; }
+  .hero-price { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--rose-light); color: var(--warm-brown); padding: 0.5rem 1.25rem; border-radius: 100px; font-size: 0.875rem; font-weight: 500; margin-bottom: 2.5rem; }
+  .scroll-cta { display: inline-block; background: var(--warm-brown); color: var(--cream); padding: 0.875rem 2.25rem; border-radius: 4px; font-size: 0.875rem; letter-spacing: 0.04em; cursor: pointer; border: none; font-family: var(--font-sans); font-weight: 500; transition: background 0.2s, transform 0.15s; }
+  .scroll-cta:hover { background: var(--dusty-rose); transform: translateY(-1px); }
+
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin-bottom: 4rem; }
+  .feature { background: var(--cream); padding: 2rem; text-align: center; }
+  .feature-icon { font-size: 1.5rem; margin-bottom: 0.75rem; display: block; }
+  .feature h3 { font-family: var(--font-serif); font-size: 1.1rem; font-weight: 500; color: var(--warm-brown); margin-bottom: 0.4rem; font-style: italic; }
+  .feature p { font-size: 0.8rem; color: var(--muted); line-height: 1.6; font-weight: 300; }
+
+  .form-section { max-width: 680px; margin: 0 auto; padding: 0 1.5rem 5rem; }
+  .section-label { font-size: 0.7rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--dusty-rose); font-weight: 500; margin-bottom: 0.5rem; }
+  .section-title { font-family: var(--font-serif); font-size: 2rem; font-style: italic; font-weight: 500; color: var(--warm-brown); margin-bottom: 2.5rem; }
+
+  .steps { display: flex; margin-bottom: 2.5rem; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+  .step-tab { flex: 1; padding: 0.875rem 0.5rem; text-align: center; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.03em; color: var(--muted); background: var(--cream); border: none; cursor: pointer; border-right: 1px solid var(--border); transition: all 0.2s; font-family: var(--font-sans); }
+  .step-tab:last-child { border-right: none; }
+  .step-tab.active { background: var(--warm-brown); color: var(--cream); }
+  .step-tab .step-num { display: block; font-size: 0.65rem; opacity: 0.6; margin-bottom: 2px; }
+
+  .form-panel { display: none; }
+  .form-panel.active { display: block; }
+
+  .form-group { margin-bottom: 1.5rem; }
+  label { display: block; font-size: 0.8rem; font-weight: 500; color: var(--warm-brown); margin-bottom: 0.4rem; letter-spacing: 0.02em; }
+  label .optional { color: var(--muted); font-weight: 300; font-size: 0.75rem; }
+  input[type="text"], input[type="email"], select, textarea { width: 100%; padding: 0.75rem 1rem; border: 1px solid var(--border); border-radius: 4px; font-family: var(--font-sans); font-size: 0.9rem; color: var(--ink); background: white; transition: border-color 0.2s; outline: none; -webkit-appearance: none; appearance: none; }
+  input:focus, select:focus, textarea:focus { border-color: var(--dusty-rose); }
+  textarea { resize: vertical; line-height: 1.6; }
+  select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%238A7B72' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 1rem center; padding-right: 2.5rem; cursor: pointer; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .card-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; margin-top: 0.4rem; }
+  .card-option { border: 1.5px solid var(--border); border-radius: 6px; padding: 1rem 1.25rem; cursor: pointer; transition: all 0.2s; background: white; text-align: left; }
+  .card-option:hover { border-color: var(--dusty-rose); }
+  .card-option.selected { border-color: var(--dusty-rose); background: var(--rose-light); }
+  .card-option .occasion-name { font-size: 0.875rem; font-weight: 500; color: var(--warm-brown); display: block; margin-bottom: 0.25rem; }
+  .card-option .occasion-desc { font-size: 0.75rem; color: var(--muted); font-weight: 300; }
+
+  .btn-primary { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--warm-brown); color: var(--cream); padding: 0.875rem 2rem; border-radius: 4px; font-size: 0.875rem; font-weight: 500; cursor: pointer; border: none; font-family: var(--font-sans); transition: background 0.2s, transform 0.15s; letter-spacing: 0.02em; }
+  .btn-primary:hover:not(:disabled) { background: var(--dusty-rose); transform: translateY(-1px); }
+  .btn-primary:disabled { opacity: 0.6; cursor: not-allowed; }
+  .btn-secondary { display: inline-block; background: transparent; color: var(--muted); padding: 0.875rem 1.5rem; border-radius: 4px; font-size: 0.875rem; cursor: pointer; border: 1px solid var(--border); font-family: var(--font-sans); transition: all 0.2s; }
+  .btn-secondary:hover { color: var(--warm-brown); border-color: var(--warm-brown); }
+  .btn-row { display: flex; gap: 0.75rem; margin-top: 2rem; align-items: center; }
+
+  .summary-card { background: white; border: 1px solid var(--border); border-radius: 8px; padding: 1.5rem; margin-bottom: 2rem; }
+  .summary-card h3 { font-family: var(--font-serif); font-size: 1.1rem; font-style: italic; font-weight: 500; color: var(--warm-brown); margin-bottom: 1.25rem; padding-bottom: 0.875rem; border-bottom: 1px solid var(--border); }
+  .summary-row { display: flex; justify-content: space-between; align-items: flex-start; padding: 0.5rem 0; font-size: 0.875rem; }
+  .summary-row .key { color: var(--muted); font-weight: 300; flex: 0 0 140px; }
+  .summary-row .val { color: var(--ink); font-weight: 400; text-align: right; flex: 1; }
+  .summary-divider { border: none; border-top: 1px solid var(--border); margin: 0.75rem 0; }
+  .summary-total .key { color: var(--warm-brown); font-weight: 500; }
+  .summary-total .val { color: var(--warm-brown); font-size: 1.1rem; font-weight: 500; }
+
+  .stripe-notice { background: var(--rose-light); border-radius: 6px; padding: 1rem 1.25rem; font-size: 0.8rem; color: var(--warm-brown); line-height: 1.6; margin-bottom: 1.5rem; border-left: 3px solid var(--dusty-rose); }
+  .stripe-notice strong { font-weight: 500; display: block; margin-bottom: 0.25rem; }
+  .stripe-lock { font-size: 0.75rem; color: var(--muted); display: flex; align-items: center; gap: 0.4rem; margin-top: 0.75rem; }
+
+  .field-error { border-color: #C94040 !important; }
+  .error-msg { font-size: 0.75rem; color: #C94040; margin-top: 0.3rem; display: none; }
+  .error-msg.show { display: block; }
+
+  .spinner { width: 16px; height: 16px; border: 2px solid rgba(255,255,255,0.3); border-top-color: white; border-radius: 50%; animation: spin 0.7s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  footer { border-top: 1px solid var(--border); padding: 2rem 2.5rem; display: flex; justify-content: space-between; align-items: center; }
+  footer .logo-sm { font-family: var(--font-serif); font-style: italic; color: var(--warm-brown); font-size: 1rem; }
+  footer p { font-size: 0.75rem; color: var(--muted); font-weight: 300; }
+
+  @media (max-width: 580px) {
+    .features { grid-template-columns: 1fr; }
+    .two-col { grid-template-columns: 1fr; }
+    .card-options { grid-template-columns: 1fr; }
+    nav { padding: 1rem 1.25rem; }
+    .nav-links { display: none; }
+    .hero { padding: 3rem 1.25rem 2rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">From the <span>Heart</span></div>
+  <ul class="nav-links">
+    <li><a href="#order">Order</a></li>
+    <li><a href="#">Gallery</a></li>
+    <li><a href="#">About</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <p class="hero-eyebrow">Handwritten with care</p>
+  <h1>Cards that feel like a hug in an envelope</h1>
+  <p>Every card is written by hand, with real ink, real thought, and real love. No templates. No printers. Just someone who cares.</p>
+  <div class="hero-price">✦ Flat rate — $15 per card, shipping included</div>
+  <br>
+  <button class="scroll-cta" onclick="document.getElementById('order').scrollIntoView({behavior:'smooth'})">Order your card</button>
+</section>
+
+<div class="features">
+  <div class="feature">
+    <span class="feature-icon">✍️</span>
+    <h3>Truly handwritten</h3>
+    <p>Your message written in beautiful script, not a handwriting font.</p>
+  </div>
+  <div class="feature">
+    <span class="feature-icon">📬</span>
+    <h3>Mailed directly</h3>
+    <p>Sent straight to your recipient anywhere in the US.</p>
+  </div>
+  <div class="feature">
+    <span class="feature-icon">💛</span>
+    <h3>Ships in 3–5 days</h3>
+    <p>Every card crafted with care before it goes out the door.</p>
+  </div>
+</div>
+
+<section class="form-section" id="order">
+  <p class="section-label">Place your order</p>
+  <h2 class="section-title">Let's craft your card</h2>
+
+  <div class="steps" id="step-tabs">
+    <button class="step-tab active" onclick="goToStep(0)"><span class="step-num">Step 1</span>The Card</button>
+    <button class="step-tab" onclick="goToStep(1)"><span class="step-num">Step 2</span>Delivery</button>
+    <button class="step-tab" onclick="goToStep(2)"><span class="step-num">Step 3</span>Payment</button>
+  </div>
+
+  <!-- STEP 1 -->
+  <div class="form-panel active" id="panel-0">
+    <div class="form-group">
+      <label>Occasion</label>
+      <div class="card-options">
+        <div class="card-option selected" data-occasion="Birthday" onclick="selectOccasion(this)">
+          <span class="occasion-name">🎂 Birthday</span>
+          <span class="occasion-desc">Celebrate someone's special day</span>
+        </div>
+        <div class="card-option" data-occasion="Thank You" onclick="selectOccasion(this)">
+          <span class="occasion-name">💛 Thank You</span>
+          <span class="occasion-desc">Show your appreciation</span>
+        </div>
+        <div class="card-option" data-occasion="Anniversary" onclick="selectOccasion(this)">
+          <span class="occasion-name">💍 Anniversary</span>
+          <span class="occasion-desc">Celebrate love and milestones</span>
+        </div>
+        <div class="card-option" data-occasion="Get Well Soon" onclick="selectOccasion(this)">
+          <span class="occasion-name">🌸 Get Well Soon</span>
+          <span class="occasion-desc">Send warmth and healing</span>
+        </div>
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="recipient-name">Recipient's name</label>
+      <input type="text" id="recipient-name" placeholder="e.g. Sarah" />
+      <p class="error-msg" id="err-recipient-name">Please enter the recipient's name.</p>
+    </div>
+    <div class="form-group">
+      <label for="message">Your message <span class="optional">(written inside the card)</span></label>
+      <textarea id="message" rows="5" placeholder="Write your message here. We'll write it exactly as you provide it."></textarea>
+      <p class="error-msg" id="err-message">Please enter a message for the card.</p>
+    </div>
+    <div class="form-group">
+      <label for="sender-name">How you'd like to sign it <span class="optional">(optional)</span></label>
+      <input type="text" id="sender-name" placeholder="e.g. Love, Mom" />
+    </div>
+    <div class="form-group">
+      <label for="special-instructions">Special instructions <span class="optional">(optional)</span></label>
+      <textarea id="special-instructions" rows="2" placeholder="Font preference, add a doodle, include a P.S., etc."></textarea>
+    </div>
+    <div class="btn-row">
+      <button class="btn-primary" onclick="validateStep0()">Continue to delivery →</button>
+    </div>
+  </div>
+
+  <!-- STEP 2 -->
+  <div class="form-panel" id="panel-1">
+    <div class="form-group">
+      <label>Recipient's mailing address</label>
+      <input type="text" id="addr-street" placeholder="Street address" style="margin-bottom:0.5rem;" />
+      <input type="text" id="addr-street2" placeholder="Apt, Suite, etc. (optional)" style="margin-bottom:0.5rem;" />
+      <div class="two-col">
+        <input type="text" id="addr-city" placeholder="City" />
+        <input type="text" id="addr-state" placeholder="State" />
+      </div>
+      <input type="text" id="addr-zip" placeholder="ZIP code" style="margin-top:0.5rem;" />
+      <p class="error-msg" id="err-address">Please fill in the full mailing address.</p>
+    </div>
+    <div class="form-group">
+      <label for="customer-name">Your name</label>
+      <input type="text" id="customer-name" placeholder="Your full name" />
+      <p class="error-msg" id="err-customer-name">Please enter your name.</p>
+    </div>
+    <div class="form-group">
+      <label for="customer-email">Your email <span class="optional">(order confirmation sent here)</span></label>
+      <input type="email" id="customer-email" placeholder="you@example.com" />
+      <p class="error-msg" id="err-customer-email">Please enter a valid email address.</p>
+    </div>
+    <div class="btn-row">
+      <button class="btn-secondary" onclick="goToStep(0)">← Back</button>
+      <button class="btn-primary" onclick="validateStep1()">Review & pay →</button>
+    </div>
+  </div>
+
+  <!-- STEP 3 -->
+  <div class="form-panel" id="panel-2">
+    <div class="summary-card">
+      <h3>Order summary</h3>
+      <div class="summary-row"><span class="key">Occasion</span><span class="val" id="sum-occasion">—</span></div>
+      <div class="summary-row"><span class="key">Recipient</span><span class="val" id="sum-recipient">—</span></div>
+      <div class="summary-row"><span class="key">Message</span><span class="val" id="sum-message" style="font-style:italic;font-size:0.8125rem;color:#8A7B72;">—</span></div>
+      <div class="summary-row"><span class="key">Ship to</span><span class="val" id="sum-address">—</span></div>
+      <hr class="summary-divider">
+      <div class="summary-row summary-total"><span class="key">Total</span><span class="val">$15.00</span></div>
+    </div>
+
+    <div class="stripe-notice">
+      <strong>Secure checkout via Stripe</strong>
+      Clicking "Pay now" will take you to Stripe's secure hosted checkout page. Your card details are never stored on our server.
+      <div class="stripe-lock">🔒 256-bit SSL encryption · Powered by Stripe</div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn-secondary" onclick="goToStep(1)">← Back</button>
+      <button class="btn-primary" id="pay-btn" onclick="submitOrder()">Pay $15.00 →</button>
+    </div>
+
+    <p id="pay-error" style="color:#C94040;font-size:0.8rem;margin-top:1rem;display:none;">Something went wrong. Please try again or contact us.</p>
+  </div>
+</section>
+
+<footer>
+  <span class="logo-sm">From the Heart</span>
+  <p>© 2025 · All rights reserved</p>
+</footer>
+
+<script>
+  let selectedOccasion = 'Birthday';
+
+  function selectOccasion(el) {
+    document.querySelectorAll('.card-option').forEach(o => o.classList.remove('selected'));
+    el.classList.add('selected');
+    selectedOccasion = el.dataset.occasion;
+  }
+
+  function goToStep(n) {
+    document.querySelectorAll('.form-panel').forEach((p, i) => p.classList.toggle('active', i === n));
+    document.querySelectorAll('.step-tab').forEach((t, i) => t.classList.toggle('active', i === n));
+    document.getElementById('order').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+
+  function showError(id, show) { document.getElementById(id)?.classList.toggle('show', show); }
+  function setFieldError(id, hasError) { document.getElementById(id)?.classList.toggle('field-error', hasError); }
+
+  function validateStep0() {
+    let ok = true;
+    const recipientName = document.getElementById('recipient-name').value.trim();
+    const message = document.getElementById('message').value.trim();
+    if (!recipientName) { setFieldError('recipient-name', true); showError('err-recipient-name', true); ok = false; }
+    else { setFieldError('recipient-name', false); showError('err-recipient-name', false); }
+    if (!message) { setFieldError('message', true); showError('err-message', true); ok = false; }
+    else { setFieldError('message', false); showError('err-message', false); }
+    if (ok) goToStep(1);
+  }
+
+  function validateStep1() {
+    let ok = true;
+    const street = document.getElementById('addr-street').value.trim();
+    const city = document.getElementById('addr-city').value.trim();
+    const state = document.getElementById('addr-state').value.trim();
+    const zip = document.getElementById('addr-zip').value.trim();
+    const name = document.getElementById('customer-name').value.trim();
+    const email = document.getElementById('customer-email').value.trim();
+    const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+    if (!street || !city || !state || !zip) { showError('err-address', true); ok = false; }
+    else showError('err-address', false);
+    if (!name) { setFieldError('customer-name', true); showError('err-customer-name', true); ok = false; }
+    else { setFieldError('customer-name', false); showError('err-customer-name', false); }
+    if (!emailOk) { setFieldError('customer-email', true); showError('err-customer-email', true); ok = false; }
+    else { setFieldError('customer-email', false); showError('err-customer-email', false); }
+
+    if (ok) {
+      document.getElementById('sum-occasion').textContent = selectedOccasion;
+      document.getElementById('sum-recipient').textContent = document.getElementById('recipient-name').value.trim();
+      const msg = document.getElementById('message').value.trim();
+      document.getElementById('sum-message').textContent = msg.length > 80 ? msg.slice(0, 80) + '…' : msg;
+      const addr = [street, city, state, zip].filter(Boolean).join(', ');
+      document.getElementById('sum-address').textContent = addr;
+      goToStep(2);
+    }
+  }
+
+  async function submitOrder() {
+    const btn = document.getElementById('pay-btn');
+    const errEl = document.getElementById('pay-error');
+    btn.disabled = true;
+    btn.innerHTML = '<div class="spinner"></div> Redirecting to checkout…';
+    errEl.style.display = 'none';
+
+    const orderData = {
+      occasion: selectedOccasion,
+      recipientName: document.getElementById('recipient-name').value.trim(),
+      message: document.getElementById('message').value.trim(),
+      senderName: document.getElementById('sender-name').value.trim(),
+      specialInstructions: document.getElementById('special-instructions').value.trim(),
+      streetAddress: document.getElementById('addr-street').value.trim(),
+      city: document.getElementById('addr-city').value.trim(),
+      state: document.getElementById('addr-state').value.trim(),
+      zip: document.getElementById('addr-zip').value.trim(),
+      customerName: document.getElementById('customer-name').value.trim(),
+      customerEmail: document.getElementById('customer-email').value.trim(),
+    };
+
+    try {
+      const res = await fetch('/create-checkout-session', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(orderData),
+      });
+      const data = await res.json();
+      if (data.url) {
+        window.location.href = data.url; // Redirect to Stripe's hosted checkout
+      } else {
+        throw new Error(data.error || 'Unknown error');
+      }
+    } catch (err) {
+      console.error(err);
+      btn.disabled = false;
+      btn.innerHTML = 'Pay $15.00 →';
+      errEl.style.display = 'block';
+    }
+  }
+</script>
+</body>
+</html>

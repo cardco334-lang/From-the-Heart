@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Order Confirmed — From the Heart Cards</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --cream: #FAF7F2;
+    --warm-brown: #3D2B1F;
+    --dusty-rose: #C4876A;
+    --rose-light: #F0DDD3;
+    --ink: #1C1410;
+    --muted: #8A7B72;
+    --border: rgba(61,43,31,0.12);
+    --font-serif: 'Cormorant Garamond', Georgia, serif;
+    --font-sans: 'DM Sans', sans-serif;
+  }
+  body { font-family: var(--font-sans); background: var(--cream); color: var(--ink); min-height: 100vh; display: flex; flex-direction: column; }
+
+  nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.25rem 2.5rem; border-bottom: 1px solid var(--border);
+    background: var(--cream);
+  }
+  .logo { font-family: var(--font-serif); font-size: 1.5rem; font-style: italic; font-weight: 500; color: var(--warm-brown); text-decoration: none; }
+  .logo span { color: var(--dusty-rose); }
+
+  main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 1.5rem;
+  }
+
+  .success-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 3rem 2.5rem;
+    max-width: 520px;
+    width: 100%;
+    text-align: center;
+  }
+
+  .success-icon {
+    width: 72px;
+    height: 72px;
+    background: var(--rose-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.75rem;
+    font-size: 2rem;
+  }
+
+  h1 {
+    font-family: var(--font-serif);
+    font-size: 2.25rem;
+    font-style: italic;
+    font-weight: 500;
+    color: var(--warm-brown);
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+
+  .subtitle {
+    font-size: 0.9375rem;
+    color: var(--muted);
+    line-height: 1.7;
+    font-weight: 300;
+    margin-bottom: 2rem;
+  }
+
+  .detail-rows {
+    background: var(--cream);
+    border-radius: 8px;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 2rem;
+    text-align: left;
+  }
+  .detail-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+    font-size: 0.875rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .detail-row:last-child { border-bottom: none; }
+  .detail-row .key { color: var(--muted); font-weight: 300; }
+  .detail-row .val { color: var(--ink); font-weight: 500; }
+
+  .btn-home {
+    display: inline-block;
+    background: var(--warm-brown);
+    color: var(--cream);
+    padding: 0.875rem 2rem;
+    border-radius: 4px;
+    font-size: 0.875rem;
+    font-weight: 500;
+    text-decoration: none;
+    font-family: var(--font-sans);
+    transition: background 0.2s;
+  }
+  .btn-home:hover { background: var(--dusty-rose); }
+
+  .loading { color: var(--muted); font-size: 0.9rem; }
+
+  footer { border-top: 1px solid var(--border); padding: 1.5rem 2.5rem; display: flex; justify-content: space-between; align-items: center; }
+  footer .logo-sm { font-family: var(--font-serif); font-style: italic; color: var(--warm-brown); font-size: 1rem; }
+  footer p { font-size: 0.75rem; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="/" class="logo">From the <span>Heart</span></a>
+</nav>
+
+<main>
+  <div class="success-card">
+    <div class="success-icon">💌</div>
+    <h1>Your card is confirmed!</h1>
+    <p class="subtitle" id="subtitle">
+      Thank you for your order. We'll handwrite your card with love and have it in the mail within 3–5 business days. A confirmation has been sent to your email.
+    </p>
+
+    <div class="detail-rows" id="detail-rows">
+      <div class="detail-row loading">Loading your order details…</div>
+    </div>
+
+    <a href="/" class="btn-home">Order another card →</a>
+  </div>
+</main>
+
+<footer>
+  <span class="logo-sm">From the Heart</span>
+  <p>© 2025 · All rights reserved</p>
+</footer>
+
+<script>
+  // Pull the Stripe session ID from the URL (?session_id=...)
+  // and fetch the order details from our server to display them.
+  async function loadOrderDetails() {
+    const params = new URLSearchParams(window.location.search);
+    const sessionId = params.get('session_id');
+    const detailRows = document.getElementById('detail-rows');
+
+    if (!sessionId) {
+      detailRows.innerHTML = '<div class="detail-row"><span class="key">Status</span><span class="val">Order placed ✓</span></div>';
+      return;
+    }
+
+    try {
+      const res = await fetch(`/order-details?session_id=${sessionId}`);
+      const data = await res.json();
+
+      if (data.error) throw new Error(data.error);
+
+      detailRows.innerHTML = `
+        <div class="detail-row"><span class="key">Occasion</span><span class="val">${data.occasion}</span></div>
+        <div class="detail-row"><span class="key">For</span><span class="val">${data.recipientName}</span></div>
+        <div class="detail-row"><span class="key">Shipping to</span><span class="val">${data.city}, ${data.state}</span></div>
+        <div class="detail-row"><span class="key">Amount paid</span><span class="val">$15.00</span></div>
+        <div class="detail-row"><span class="key">Confirmation sent to</span><span class="val">${data.customerEmail}</span></div>
+      `;
+    } catch (err) {
+      detailRows.innerHTML = '<div class="detail-row"><span class="key">Status</span><span class="val">Payment received ✓</span></div>';
+    }
+  }
+
+  loadOrderDetails();
+</script>
+</body>
+</html>
